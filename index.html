@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRII CONFIG - Futuristic Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-crown"></i>
+                    <span>BRII CONFIG</span>
+                </div>
+                <button class="close-sidebar" id="closeSidebar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-tab="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="#" class="menu-item" data-tab="aimbot"><i class="fa-solid fa-crosshairs"></i> Aimbot</a>
+                <a href="#" class="menu-item" data-tab="visuals"><i class="fa-solid fa-eye"></i> Visuals</a>
+                <a href="#" class="menu-item" data-tab="esp"><i class="fa-solid fa-user-shield"></i> ESP</a>
+                <a href="#" class="menu-item" data-tab="misc"><i class="fa-solid fa-cubes"></i> Misc</a>
+                <a href="#" class="menu-item" data-tab="sensitivity"><i class="fa-solid fa-sliders"></i> Sensitivity</a>
+                <a href="#" class="menu-item" data-tab="config"><i class="fa-solid fa-file-code"></i> Config</a>
+                <a href="#" class="menu-item" data-tab="settings"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Made by Brii</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="status-container">
+                    <span class="status-dot"></span>
+                    <span class="status-text">STATUS: <span class="status-online">ONLINE</span></span>
+                </div>
+            </header>
+
+            <div class="content-body">
+                
+                <section class="tab-content active" id="dashboard">
+                    <h2 class="page-title">Welcome to BRII CONFIG</h2>
+                    <p class="page-subtitle">Select a menu from the sidebar to customize your gameplay settings.</p>
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <h3>SYSTEM STATUS</h3>
+                            <p class="neon-text">UNDETECTED</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>GAME VERSION</h3>
+                            <p>Free Fire v1.0</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tab-content" id="aimbot">
+                    <h2 class="page-title">Aimbot Settings</h2>
+                    <div class="card">
+                        <div class="control-group">
+                            <label>Enable Aimbot</label>
+                            <label class="switch"><input type="checkbox" id="aimbot-enable"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>Aim Lock</label>
+                            <label class="switch"><input type="checkbox" id="aimbot-lock"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>Auto Headshot</label>
+                            <label class="switch"><input type="checkbox" id="aimbot-headshot"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group vertical">
+                            <div class="slider-label"><span>Target FOV</span><span class="value" id="fov-val">180°</span></div>
+                            <input type="range" min="1" max="360" value="180" class="range-slider" id="aimbot-fov">
+                        </div>
+                        <div class="control-group vertical">
+                            <div class="slider-label"><span>Smooth</span><span class="value" id="smooth-val">50%</span></div>
+                            <input type="range" min="1" max="100" value="50" class="range-slider" id="aimbot-smooth">
+                        </div>
+                        <div class="control-group">
+                            <label>Aim Position</label>
+                            <select class="dropdown" id="aimbot-position">
+                                <option value="head">Head</option>
+                                <option value="neck">Neck</option>
+                                <option value="chest">Chest</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tab-content" id="visuals">
+                    <h2 class="page-title">Visual Settings</h2>
+                    <div class="card">
+                        <div class="control-group">
+                            <label>No Recoil</label>
+                            <label class="switch"><input type="checkbox" id="visual-recoil"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>No Spread</label>
+                            <label class="switch"><input type="checkbox" id="visual-spread"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>Quick Reload</label>
+                            <label class="switch"><input type="checkbox" id="visual-qreload"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>Fast Reload</label>
+                            <label class="switch"><input type="checkbox" id="visual-freload"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>High Damage</label>
+                            <label class="switch"><input type="checkbox" id="visual-hdamage"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group vertical">
+                            <div class="slider-label"><span>Damage Multiplier</span><span class="value" id="damage-val">1.0x</span></div>
+                            <input type="range" min="1" max="5" step="0.1" value="1" class="range-slider" id="visual-damage">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tab-content" id="esp">
+                    <h2 class="page-title">ESP Settings</h2>
+                    <div class="card">
+                        <div class="control-group">
+                            <label>ESP Box</label>
+                            <label class="switch"><input type="checkbox" id="esp-box"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>ESP Line</label>
+                            <label class="switch"><input type="checkbox" id="eAsp-line"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>ESP Health</label>
+                            <label class="switch"><input type="checkbox" id="esp-health"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>ESP Name</label>
+                            <label class="switch"><input type="checkbox" id="esp-name"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>ESP Distance</label>
+                            <label class="switch"><input type="checkbox" id="esp-distance"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>ESP Skeleton</label>
+                            <label class="switch"><input type="checkbox" id="esp-skeleton"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>ESP Color Picker</label>
+                            <input type="color" id="esp-color" value="#a855f7" class="color-picker">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tab-content" id="misc">
+                    <h2 class="page-title">Miscellaneous Settings</h2>
+                    <div class="card">
+                        <div class="control-group">
+                            <label>Auto Run</label>
+                            <label class="switch"><input type="checkbox" id="misc-run"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>Auto Jump</label>
+                            <label class="switch"><input type="checkbox" id="misc-jump"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>Auto Crouch</label>
+                            <label class="switch"><input type="checkbox" id="misc-crouch"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>Auto Heal</label>
+                            <label class="switch"><input type="checkbox" id="misc-heal"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>Pickup Items</label>
+                            <label class="switch"><input type="checkbox" id="misc-pickup"><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>Vehicle Fly</label>
+                            <label class="switch"><input type="checkbox" id="misc-vfly"><span class="slider-toggle"></span></label>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tab-content" id="sensitivity">
+                    <h2 class="page-title">Sensitivity Settings</h2>
+                    <div class="card">
+                        <div class="control-group vertical">
+                            <div class="slider-label"><span>General</span><span class="value" id="sens-general-val">50</span></div>
+                            <input type="range" min="0" max="100" value="50" class="range-slider" id="sens-general">
+                        </div>
+                        <div class="control-group vertical">
+                            <div class="slider-label"><span>Red Dot</span><span class="value" id="sens-reddot-val">50</span></div>
+                            <input type="range" min="0" max="100" value="50" class="range-slider" id="sens-reddot">
+                        </div>
+                        <div class="control-group vertical">
+                            <div class="slider-label"><span>2x Scope</span><span class="value" id="sens-2x-val">50</span></div>
+                            <input type="range" min="0" max="100" value="50" class="range-slider" id="sens-2x">
+                        </div>
+                        <div class="control-group vertical">
+                            <div class="slider-label"><span>4x Scope</span><span class="value" id="sens-4x-val">50</span></div>
+                            <input type="range" min="0" max="100" value="50" class="range-slider" id="sens-4x">
+                        </div>
+                        <div class="control-group vertical">
+                            <div class="slider-label"><span>AWM Scope</span><span class="value" id="sens-awm-val">50</span></div>
+                            <input type="range" min="0" max="100" value="50" class="range-slider" id="sens-awm">
+                        </div>
+                        <div class="control-group vertical">
+                            <div class="slider-label"><span>Free Look</span><span class="value" id="sens-look-val">50</span></div>
+                            <input type="range" min="0" max="100" value="50" class="range-slider" id="sens-look">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tab-content" id="config">
+                    <h2 class="page-title">Configuration Profiles</h2>
+                    <div class="card">
+                        <div class="control-group">
+                            <label>Config Slot</label>
+                            <select class="dropdown" id="config-slot">
+                                <option value="slot-1">Slot 1</option>
+                                <option value="slot-2">Slot 2</option>
+                                <option value="slot-3">Slot 3</option>
+                            </select>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-primary" id="btn-save"><i class="fa-solid fa-floppy-disk"></i> Save Config</button>
+                            <button class="btn btn-secondary" id="btn-load"><i class="fa-solid fa-folder-open"></i> Load Config</button>
+                            <button class="btn btn-danger" id="btn-reset"><i class="fa-solid fa-trash-can"></i> Reset Config</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tab-content" id="settings">
+                    <h2 class="page-title">App Settings</h2>
+                    <div class="card">
+                        <div class="control-group">
+                            <label>Dark Mode</label>
+                            <label class="switch"><input type="checkbox" id="settings-darkmode" checked disabled><span class="slider-toggle"></span></label>
+                        </div>
+                        <div class="control-group">
+                            <label>Language Selector</label>
+                            <select class="dropdown" id="settings-lang">
+                                <option value="en">English</option>
+                                <option value="id">Indonesia</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Theme Color Selector</label>
+                            <input type="color" id="settings-theme" value="#a855f7" class="color-picker" disabled>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
